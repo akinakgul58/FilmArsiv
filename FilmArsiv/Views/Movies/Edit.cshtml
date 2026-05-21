@@ -1,0 +1,66 @@
+﻿@model FilmArsiv.Models.Movie
+@{
+    ViewData["Title"] = "Filmi Düzenle";
+}
+
+<h2 class="mt-4">Filmi Düzenle</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="PosterPath" />
+
+            <div class="mb-3">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Genre" class="control-label"></label>
+                <input asp-for="Genre" class="form-control" />
+                <span asp-validation-for="Genre" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Director" class="control-label"></label>
+                <input asp-for="Director" class="form-control" />
+                <span asp-validation-for="Director" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="ReleaseYear" class="control-label"></label>
+                <input asp-for="ReleaseYear" class="form-control" />
+                <span asp-validation-for="ReleaseYear" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Rating" class="control-label"></label>
+                <input asp-for="Rating" type="number" step="0.1" class="form-control" />
+                <span asp-validation-for="Rating" class="text-danger"></span>
+            </div>
+
+            @if (Model.PosterPath != null)
+            {
+                <div class="mb-3">
+                    <p>Mevcut Afiş:</p>
+                    <img src="@Model.PosterPath" width="100" class="rounded" />
+                </div>
+            }
+
+            <div class="mb-3">
+                <label asp-for="PosterFile" class="control-label">Yeni Afiş Yükle (Değiştirmek İstersen)</label>
+                <input asp-for="PosterFile" type="file" accept="image/*" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <input type="submit" value="Güncelle" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Listeye Dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,52 @@
+﻿@model IEnumerable<FilmArsiv.Models.Movie>
+@{
+    ViewData["Title"] = "Film Arşivi";
+}
+
+<h2 class="mt-4 mb-4">Film Arşivi</h2>
+
+<div class="row mb-3">
+    <div class="col-md-12 text-end">
+        <a asp-action="Create" class="btn btn-success">+ Yeni Film Ekle</a>
+    </div>
+</div>
+
+<table class="table table-hover table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Afiş</th>
+            <th>Film Adı</th>
+            <th>Tür</th>
+            <th>Yönetmen</th>
+            <th>Yıl</th>
+            <th>Puan</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.PosterPath))
+                    {
+                        <img src="@item.PosterPath" width="50" height="70" style="object-fit:cover;" class="rounded" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">Afiş Yok</span>
+                    }
+                </td>
+                <td class="fw-bold">@item.Title</td>
+                <td>@item.Genre</td>
+                <td>@item.Director</td>
+                <td>@item.ReleaseYear</td>
+                <td><span class="badge bg-warning text-dark">@item.Rating / 10</span></td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Düzenle</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
